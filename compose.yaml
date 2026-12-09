@@ -4,8 +4,8 @@ services:
     image: ghcr.io/prtmphlp/pertermann.de:latest
     build:
       dockerfile: ./Dockerfile
-    ports:
-      - 3000:3000
+    # No published port: the reverse proxy reaches the container on port 3000
+    # through the shared proxy network.
     restart: unless-stopped
     networks:
       - proxy
