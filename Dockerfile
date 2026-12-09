@@ -49,7 +49,7 @@ ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
 # Add healthcheck using bun (curl not available in slim image)
-HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=3s --start-period=20s --start-interval=2s --retries=3 \
     CMD bun -e "fetch('http://localhost:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
 
 # server.js is created by next build from the standalone output
