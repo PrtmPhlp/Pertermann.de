@@ -6,10 +6,7 @@ interface CommitSectionProps {
 }
 
 const CommitSection: React.FC<CommitSectionProps> = ({ slug }) => {
-  if (slug !== 'dsb' && slug !== 'dsb-publication') {
-    return null;
-  }
-  return <CommitsList />;
+  return slug !== 'dsb' && slug !== 'dsb-publication' ? null : <CommitsList />;
 };
 
 export default CommitSection;

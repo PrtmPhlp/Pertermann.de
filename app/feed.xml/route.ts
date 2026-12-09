@@ -1,6 +1,5 @@
 import { allWritings } from '@/.contentlayer/generated';
 import { mdxToHtml } from '@/lib/mdxToHtml';
-import { headers } from 'next/headers';
 
 export const runtime = 'nodejs';
 
@@ -29,10 +28,12 @@ const absolutizeUrls = (html: string, baseUrl: string) => {
 };
 
 export async function GET() {
-  const headersList = await headers();
-  const host = headersList.get('host') || 'pertermann.de';
-  const protocol = process.env.NODE_ENV === 'development' ? 'http' : 'https';
-  const baseUrl = `${protocol}://${host}`;
+  // Fixed origin: deriving it from the Host header would let a forged header
+  // poison this publicly cacheable response.
+  const baseUrl =
+    process.env.NODE_ENV === 'development'
+      ? 'http://localhost:3000'
+      : 'https://pertermann.de';
 
   const sortedWritings = [...allWritings].sort(
     (a, b) => Number(new Date(b.publishedAt)) - Number(new Date(a.publishedAt)),

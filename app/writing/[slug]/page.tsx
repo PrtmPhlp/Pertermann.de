@@ -50,7 +50,7 @@ export async function generateMetadata({
       publishedTime,
       title,
       type: 'article',
-      url: `https://pertermann.de/blog/${postSlug}`,
+      url: `https://pertermann.de/writing/${postSlug}`,
     },
     title,
     twitter: {
@@ -84,7 +84,10 @@ export default async function WritingPost({
     <div className="text-secondary mx-auto max-w-2xl">
       <script
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(post.structuredData),
+          __html: JSON.stringify(post.structuredData).replaceAll(
+            '<',
+            String.raw`\u003c`,
+          ),
         }}
         suppressHydrationWarning
         type="application/ld+json"

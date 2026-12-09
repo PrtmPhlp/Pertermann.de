@@ -23,10 +23,9 @@ export default function RollingMenu() {
   const { resolvedTheme, setTheme } = useTheme();
 
   const memoizedActions = actions.filter((action) => {
-    if (action.section === 'Themes') {
-      return action.keywords !== resolvedTheme;
-    }
-    return true;
+    return action.section === 'Themes'
+      ? action.keywords !== resolvedTheme
+      : true;
   });
 
   const handleClick = () => {

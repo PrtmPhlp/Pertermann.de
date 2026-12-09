@@ -40,10 +40,9 @@ export default function Swatch() {
 
   // if mounted, filter the theme array to remove the current theme
   const filteredThemeArray = useMemo(() => {
-    if (mounted) {
-      return Themes.filter((theme) => theme.keywords !== resolvedTheme);
-    }
-    return Themes;
+    return mounted
+      ? Themes.filter((theme) => theme.keywords !== resolvedTheme)
+      : Themes;
   }, [mounted, resolvedTheme]);
 
   useEffect(() => {
