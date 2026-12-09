@@ -85,6 +85,7 @@ jobs:
   deploy:
     needs: build-and-push-image
     runs-on: ubuntu-latest
+    permissions: {}
     steps:
       - name: Execute remote SSH commands using password
         uses: appleboy/ssh-action@v1
