@@ -8,7 +8,9 @@ import { IcosahedronGeometry, type Group } from 'three';
 export default function Footer() {
   return (
     <footer className="text-quaternary mx-auto max-w-2xl py-12 pt-4 pb-24 text-sm dark:text-gray-600">
-      <FooterGraphic />
+      <div className="footer-graphic">
+        <FooterGraphic />
+      </div>
       <p className="flex flex-col gap-4">
         © 2022 - {new Date().getFullYear()} pertermann
         <span>

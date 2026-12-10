@@ -93,9 +93,6 @@ export default function RollingMenu() {
         event.preventDefault();
       } else if (event.key === 'Enter' && expanded) {
         // highlightedTab?.click();
-      } else if (event.key === 'k' && event.metaKey) {
-        event.preventDefault();
-        setExpanded(!expanded);
       } else if (event.key === 'Escape') {
         setExpanded(false);
       }
@@ -121,11 +118,10 @@ export default function RollingMenu() {
       </motion.button>
       <AnimatePresence>
         {expanded && (
-          <motion.div className="flex space-x-2">
+          <motion.div className="flex gap-1 sm:gap-2">
             {memoizedActions.map((action, i) => (
               <motion.div
                 animate="visible"
-                className="mx-0.5"
                 custom={i}
                 exit="hidden"
                 initial="hidden"
@@ -154,8 +150,8 @@ export default function RollingMenu() {
                         : 'button'
                   }
                   className={cn(
-                    'flex h-12 w-12 cursor-pointer items-center justify-center transition-all duration-200 select-none',
-                    'rounded-full',
+                    'flex h-11 w-11 cursor-pointer items-center justify-center transition-all duration-200 select-none',
+                    'rounded-full sm:h-12 sm:w-12',
                     `bg-[${action.color}]`,
                   )}
                   href={action.href ?? undefined}

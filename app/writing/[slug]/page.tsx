@@ -1,9 +1,9 @@
 import '../../../styles/prose.css';
-import { allWritings } from '@/.contentlayer/generated';
 import CommitSection from '@/app/writing/CommitSection';
 import DateViewer from '@/ui/DateView';
 import ExternalLink from '@/ui/ExternalLink';
 import { Mdx } from '@/ui/MDXComponents';
+import { allWritings } from 'content-collections';
 import { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -113,7 +113,7 @@ export default async function WritingPost({
           />
         </div>
       )}
-      <Mdx code={post.body.code} />
+      <Mdx code={post.code} />
       <CommitSection slug={post.slug} /> {/* Use the wrapper component */}
       <div className="mt-8 text-sm">
         <p>

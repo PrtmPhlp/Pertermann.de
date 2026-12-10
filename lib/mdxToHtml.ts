@@ -1,10 +1,9 @@
 import components from './rssMdxComponents';
-import { getMDXComponent } from 'next-contentlayer2/hooks';
+import { MDXContent } from '@content-collections/mdx/react';
 import { createElement } from 'react';
 
 export async function mdxToHtml(code: string): Promise<string> {
   const { renderToStaticMarkup } = await import('react-dom/server');
-  const MDXComponent = getMDXComponent(code);
 
-  return renderToStaticMarkup(createElement(MDXComponent, { components }));
+  return renderToStaticMarkup(createElement(MDXContent, { code, components }));
 }

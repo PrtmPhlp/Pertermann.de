@@ -2,8 +2,7 @@
 .env
 .vscode
 
-.contentlayer
-/.contentlayer
+.content-collections
 # dependencies
 /node_modules
 /.pnp

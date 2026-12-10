@@ -40,8 +40,8 @@ docker-compose*.yml
 .github/
 .gitea/
 
-# Contentlayer cache (will be regenerated during build)
-.contentlayer/
+# Content Collections output (regenerated during build)
+.content-collections/
 
 # Misc
 .DS_Store

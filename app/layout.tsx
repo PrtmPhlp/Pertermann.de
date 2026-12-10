@@ -3,7 +3,9 @@ import './globals.css';
 import Providers from './providers';
 import { cn } from '@/lib/className';
 import AnimateEnter from '@/ui/AnimateEnter';
+import CommandPalette from '@/ui/CommandPalette';
 import RollingMenu from '@/ui/RollingMenu';
+import { allWritings } from 'content-collections';
 import 'katex/dist/katex.min.css';
 import { Metadata } from 'next';
 import type { Viewport } from 'next';
@@ -56,9 +58,9 @@ export const metadata: Metadata = {
     images: [
       {
         alt: 'Pertermann',
-        height: 1080,
-        url: 'https://pertermann.de/static/images/og.png',
-        width: 1920,
+        height: 675,
+        url: 'https://pertermann.de/static/images/og.jpg',
+        width: 1200,
       },
     ],
     locale: 'de_DE',
@@ -94,15 +96,16 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const posts = [...allWritings]
+    .sort(
+      (a, b) =>
+        Number(new Date(b.publishedAt)) - Number(new Date(a.publishedAt)),
+    )
+    .map(({ slug, title }) => ({ slug, title }));
+
   return (
-    // Umami: add to <head>: <script data-website-id="f397a6ab-a050-427e-995a-45610c078845" defer src="https://analytics.pertermann.de/script.js"></script>
     <html lang="de" suppressHydrationWarning translate="no">
       <head>
-        <script
-          data-website-id="e5f5dcf0-1da4-4b7a-a8ed-62424f345e3b"
-          defer
-          src="https://analytics.pertermann.de/script.js"
-        ></script>
         <PlausibleProvider
           enabled={true}
           src="https://plausible.pertermann.de/js/pa-HyTKpnMN5qHsOBw_Ma4yO.js"
@@ -139,6 +142,7 @@ export default function RootLayout({
             <RollingMenu />
             {/* <Swatch /> */}
           </nav>
+          <CommandPalette posts={posts} />
           <AnimateEnter>
             <>
               {children}

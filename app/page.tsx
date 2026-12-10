@@ -1,8 +1,7 @@
-import { allWritings } from '@/.contentlayer/generated';
 import { cn } from '@/lib/className';
 import { getRelativeTimeString } from '@/lib/relativeDate';
 import ExternalLink from '@/ui/ExternalLink';
-import { pick } from 'contentlayer2/client';
+import { allWritings } from 'content-collections';
 import Image from 'next/image';
 import Link from 'next/link';
 import fs from 'node:fs/promises';
@@ -11,7 +10,12 @@ import { Suspense } from 'react';
 
 async function getData() {
   const posts = allWritings
-    .map((post) => pick(post, ['slug', 'title', 'summary', 'publishedAt']))
+    .map(({ publishedAt, slug, summary, title }) => ({
+      publishedAt,
+      slug,
+      summary,
+      title,
+    }))
     .sort(
       (a, b) =>
         Number(new Date(b.publishedAt)) - Number(new Date(a.publishedAt)),
@@ -52,7 +56,7 @@ async function Header() {
           fill
           placeholder="blur"
           priority={true}
-          sizes="100vw"
+          sizes="48px"
           src="/static/images/profile.jpg"
           style={{
             objectFit: 'contain',

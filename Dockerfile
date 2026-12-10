@@ -17,8 +17,8 @@ RUN --mount=type=cache,target=/root/.bun/install/cache \
 FROM deps AS builder
 COPY . .
 
-# Generate contentlayer files first, then build Next.js
-RUN bunx contentlayer2 build && bun run build
+# next build also generates the content collections
+RUN bun run build
 
 # Production image, copy all the files and run next
 FROM oven/bun:1.3-slim AS runner

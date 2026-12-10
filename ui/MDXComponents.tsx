@@ -2,7 +2,7 @@ import AnimatedGradientBox from '../app/components/AnimatedGradientBox';
 import Card from '../app/components/card';
 import ExternalLink from './ExternalLink';
 import Flashcard from './Flashcard';
-import { useMDXComponent } from 'next-contentlayer2/hooks';
+import { MDXContent } from '@content-collections/mdx/react';
 import Image, { type ImageProps } from 'next/image';
 import Link from 'next/link';
 import type { ComponentPropsWithoutRef } from 'react';
@@ -60,12 +60,9 @@ const components = {
 };
 
 export function Mdx({ code }: { code: string }) {
-  const Component = useMDXComponent(code);
-
   return (
     <article className="prose-quoteless prose prose-neutral dark:prose-invert">
-      {/* eslint-disable-next-line react-hooks/static-components -- useMDXComponent memoizes the compiled component per `code` */}
-      <Component components={components} />
+      <MDXContent code={code} components={components} />
     </article>
   );
 }

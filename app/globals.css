@@ -242,3 +242,8 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* The 404 page has its own 3D scene; the footer sphere would be one too many. */
+html[data-not-found] .footer-graphic {
+  display: none;
+}

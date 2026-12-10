@@ -1,4 +1,4 @@
-import { allWritings } from '@/.contentlayer/generated';
+import { allWritings } from 'content-collections';
 import { MetadataRoute } from 'next';
 
 export default function sitemap() {
@@ -8,7 +8,7 @@ export default function sitemap() {
     url: `https://pertermann.de/writing/${post.slug}`,
   }));
 
-  const routes = ['', '/writing'].map((route) => ({
+  const routes = ['', '/writing', '/publications'].map((route) => ({
     lastModified: new Date().toISOString().split('T')[0],
     url: `https://pertermann.de${route}`,
   }));

@@ -24,7 +24,7 @@
       "@ui/*": ["./ui/*"],
       "@data/*": ["./data/*"],
       "@lib/*": ["./lib/*"],
-      "contentlayer2/generated": ["./.contentlayer/generated"]
+      "content-collections": ["./.content-collections/generated"]
     }
   },
   "include": [

@@ -1,8 +1,8 @@
 ## [Pertermann.de](https://pertermann.de)
 
-[![Next.js Deploy](https://github.com/PrtmPhlp/cretu.dev/actions/workflows/deploy.js.yml/badge.svg)](https://github.com/PrtmPhlp/cretu.dev/actions/workflows/deploy.js.yml)
-[![Build and Push Docker image](https://github.com/PrtmPhlp/cretu.dev/actions/workflows/docker-deploy.yml/badge.svg)](https://github.com/PrtmPhlp/cretu.dev/actions/workflows/docker-deploy.yml)
-[![Delete old Packages](https://github.com/PrtmPhlp/cretu.dev/actions/workflows/delete-packages.yml/badge.svg)](https://github.com/PrtmPhlp/cretu.dev/actions/workflows/delete-packages.yml)
+[![Next.js Deploy](https://github.com/PrtmPhlp/pertermann.de/actions/workflows/deploy.js.yml/badge.svg)](https://github.com/PrtmPhlp/pertermann.de/actions/workflows/deploy.js.yml)
+[![Build and Push Docker image](https://github.com/PrtmPhlp/pertermann.de/actions/workflows/docker-deploy.yml/badge.svg)](https://github.com/PrtmPhlp/pertermann.de/actions/workflows/docker-deploy.yml)
+[![Delete old Packages](https://github.com/PrtmPhlp/pertermann.de/actions/workflows/delete-packages.yml/badge.svg)](https://github.com/PrtmPhlp/pertermann.de/actions/workflows/delete-packages.yml)
 
 Minimal design, quirky interactions 💫.
 

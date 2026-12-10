@@ -1,5 +1,5 @@
-import { allWritings } from '@/.contentlayer/generated';
 import { mdxToHtml } from '@/lib/mdxToHtml';
+import { allWritings } from 'content-collections';
 
 export const runtime = 'nodejs';
 
@@ -42,7 +42,7 @@ export async function GET() {
   const items = await Promise.all(
     sortedWritings.map(async (post) => {
       const postUrl = `${baseUrl}/writing/${post.slug}`;
-      const html = absolutizeUrls(await mdxToHtml(post.body.code), baseUrl);
+      const html = absolutizeUrls(await mdxToHtml(post.code), baseUrl);
 
       return [
         '    <item>',

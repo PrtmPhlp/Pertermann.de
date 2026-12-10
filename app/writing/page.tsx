@@ -1,8 +1,6 @@
-import { allWritings } from '@/.contentlayer/generated';
 import { cn } from '@/lib/className';
 import { getRelativeTimeString } from '@/lib/relativeDate';
-import { pick } from 'contentlayer2/client';
-import type { Writing } from 'contentlayer2/generated';
+import { allWritings } from 'content-collections';
 import { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -13,7 +11,12 @@ export const metadata: Metadata = {
 
 async function getData() {
   const posts = allWritings
-    .map((post) => pick(post, ['slug', 'title', 'summary', 'publishedAt']))
+    .map(({ publishedAt, slug, summary, title }) => ({
+      publishedAt,
+      slug,
+      summary,
+      title,
+    }))
     .sort(
       (a, b) =>
         Number(new Date(b.publishedAt)) - Number(new Date(a.publishedAt)),

@@ -14,7 +14,7 @@ export default defineConfig([
   globalIgnores([
     'coverage/',
     'dist/',
-    '.contentlayer/',
+    '.content-collections/',
     'data/',
     'node_modules/',
     '.next/',

@@ -134,3 +134,42 @@ export const Themes: Action[] = [
     section: "Themes",
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Command palette (Cmd/Ctrl + K), see ui/CommandPalette.tsx
+// ---------------------------------------------------------------------------
+
+export type Command = {
+  /** Opens in a new tab. */
+  external?: boolean;
+  href?: string;
+  id: string;
+  /** Extra search terms that are not part of the name. */
+  keywords?: string;
+  name: string;
+  section: "Navigation" | "Writing" | "Links" | "Theme" | "Actions";
+  /** Small grey text on the right. */
+  hint?: string;
+  /** Built-in behaviour handled by the palette itself. */
+  run?: "theme-light" | "theme-dark" | "theme-system" | "copy-url";
+};
+
+export const commands: Command[] = [
+  { id: "home", name: "Home", href: "/", section: "Navigation", keywords: "start index" },
+  { id: "writing", name: "Writing", href: "/writing", section: "Navigation", keywords: "blog articles posts artikel" },
+  { id: "publications", name: "Publications", href: "/publications", section: "Navigation", keywords: "papers pdf bll" },
+  { id: "resume", name: "Resume", href: "/resume", section: "Navigation", keywords: "cv lebenslauf" },
+  { id: "resources", name: "Resources", href: "/resources", section: "Navigation", keywords: "links reading" },
+
+  { id: "github", name: "GitHub", href: "https://github.com/PrtmPhlp", external: true, section: "Links", hint: "prtmphlp", keywords: "code repos" },
+  { id: "source", name: "Source of this site", href: "https://github.com/PrtmPhlp/pertermann.de", external: true, section: "Links", keywords: "code repository" },
+  { id: "email", name: "Email", href: "mailto:contact@pertermann.de", section: "Links", hint: "contact@pertermann.de", keywords: "mail contact kontakt" },
+  { id: "rss", name: "RSS feed", href: "/feed.xml", external: true, section: "Links", keywords: "subscribe atom" },
+  { id: "status", name: "System status", href: "https://status.pertermann.de", external: true, section: "Links", keywords: "uptime monitoring" },
+
+  { id: "theme-light", name: "Light theme", run: "theme-light", section: "Theme", keywords: "hell day" },
+  { id: "theme-dark", name: "Dark theme", run: "theme-dark", section: "Theme", keywords: "dunkel night" },
+  { id: "theme-system", name: "System theme", run: "theme-system", section: "Theme", keywords: "auto os" },
+
+  { id: "copy-url", name: "Copy link to this page", run: "copy-url", section: "Actions", keywords: "share url clipboard" },
+];
