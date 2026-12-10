@@ -44,9 +44,6 @@ export default function NotFoundScene() {
       <h1 className="text-primary mt-2 text-xl font-semibold">
         <span className="sr-only">404 – </span>Page not found
       </h1>
-      <p className="text-secondary mt-2 max-w-sm text-sm">
-        A few thousand dots looked everywhere. Push them around, they have time.
-      </p>
 
       <div className="mt-6 flex items-center gap-3 text-sm">
         <Link
