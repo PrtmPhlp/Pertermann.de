@@ -116,7 +116,7 @@ export function card(posts: { slug: string; title: string }[] = []): string[] {
   return [
     '',
     `  ${style.bold('PERTERMANN')}`,
-    `  ${style.dim('Philipp Pertermann · software, servers and the odd physics note')}`,
+    `  ${style.dim('Philipp Pertermann')}`,
     '',
     row('web', SITE.replace('https://', '')),
     row('github', 'github.com/PrtmPhlp'),
