@@ -14,7 +14,7 @@
     "start-s": "NODE_OPTIONS=\"--max_old_space_size=1024\" next start",
     "start": "next start",
     "test": "mocha",
-    "ssh": "bun ssh/server.ts",
+    "ssh": "SSH_BIND=127.0.0.1 bun ssh/server.ts",
     "resume": "bun scripts/resume.ts"
   },
   "dependencies": {

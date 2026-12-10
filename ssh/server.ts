@@ -38,9 +38,7 @@ import ssh2, { type ServerChannel } from 'ssh2';
 const { Server, utils } = ssh2;
 
 const PORT = Number(process.env.SSH_PORT ?? 2222);
-const BIND =
-  process.env.SSH_BIND ??
-  (process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1');
+const BIND = process.env.SSH_BIND ?? '0.0.0.0';
 const MAX_CONNECTIONS = 60;
 const MAX_PER_ADDRESS = 6;
 const IDLE_MS = 5 * 60_000;
