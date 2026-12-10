@@ -15,6 +15,42 @@ services:
       - RESUME_CDN_USER=${RESUME_CDN_USER}
       - RESUME_CDN_PASS=${RESUME_CDN_PASS}
       - RESUME_TRUSTED_PROXY_HOPS=${RESUME_TRUSTED_PROXY_HOPS:-1}
+    volumes:
+      # Resume links and events, shared with the ssh service. Must be writable
+      # by uid 1001 (chown 1001:1001 ./data).
+      - ./data:/app/data
+
+  # `ssh ssh.pertermann.de`: the site and resume in a terminal, plus the
+  # owner commands (links, stats). Same image, different entry point.
+  ssh:
+    container_name: webpage-ssh
+    image: ghcr.io/prtmphlp/pertermann.de:latest
+    command: ['bun', 'ssh-server.js']
+    restart: unless-stopped
+    networks:
+      - proxy
+    ports:
+      - '${SSH_PUBLIC_PORT:-2222}:2222'
+    environment:
+      - SSH_PORT=2222
+      - RESUME_PASSWORD=${RESUME_PASSWORD}
+      - RESUME_CDN_URL=${RESUME_CDN_URL}
+      - RESUME_CDN_USER=${RESUME_CDN_USER}
+      - RESUME_CDN_PASS=${RESUME_CDN_PASS}
+      # authorized_keys lines of the owner; ./data/owner_keys works as well
+      - RESUME_OWNER_KEYS=${RESUME_OWNER_KEYS:-}
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - bun
+        - -e
+        - "require('node:net').connect(2222,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))"
+      interval: 30s
+      timeout: 3s
+      start_period: 10s
+      retries: 3
 
 networks:
   proxy:

@@ -20,6 +20,10 @@ COPY . .
 # next build also generates the content collections
 RUN bun run build
 
+# The SSH service (ssh/server.ts) as one file; it runs from the same image.
+# cpu-features is an optional native speed-up of ssh2; it works without it.
+RUN bun build ssh/server.ts --target=bun --external cpu-features --outfile=ssh-server.js
+
 # Production image, copy all the files and run next
 FROM oven/bun:1.3-slim AS runner
 WORKDIR /app
@@ -40,6 +44,11 @@ RUN mkdir .next && chown nextjs:nodejs .next
 # Automatically leverage output traces to reduce image size
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/ssh-server.js ./ssh-server.js
+
+# Resume links, events and the SSH host key live here (mount a volume).
+ENV RESUME_DATA_DIR=/app/data
+RUN mkdir /app/data && chown nextjs:nodejs /app/data
 
 USER nextjs
 

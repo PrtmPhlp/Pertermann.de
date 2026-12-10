@@ -13,7 +13,9 @@
     "lint": "eslint --cache .",
     "start-s": "NODE_OPTIONS=\"--max_old_space_size=1024\" next start",
     "start": "next start",
-    "test": "mocha"
+    "test": "mocha",
+    "ssh": "bun ssh/server.ts",
+    "resume": "bun scripts/resume.ts"
   },
   "dependencies": {
     "@content-collections/core": "^0.15.5",
@@ -34,6 +36,7 @@
     "next": "16.5.1",
     "next-plausible": "^4.0.0",
     "next-themes": "^0.4.6",
+    "pdf-lib": "^1.17.1",
     "plaiceholder": "^3.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -45,6 +48,7 @@
     "remark-math": "^6.0.0",
     "sharp": "^0.35.6",
     "shiki": "^4.6.1",
+    "ssh2": "^1.17.0",
     "tailwind-merge": "^3.7.3",
     "tailwindcss-animate": "^1.0.7",
     "three": "0.187.0",
@@ -60,6 +64,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@types/ssh2": "^1.15.6",
     "@types/three": "^0.187.0",
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.75.0",

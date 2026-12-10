@@ -45,11 +45,41 @@ const nextConfig = {
         ],
         source: '/api/resume',
       },
+      {
+        headers: [
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          { key: 'Cache-Control', value: 'no-store' },
+        ],
+        source: '/r/:path*',
+      },
     ];
   },
   output: 'standalone',
+
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
+
   poweredByHeader: false,
+  // Terminal clients (curl, wget, HTTPie) get plain text instead of HTML.
+  async rewrites() {
+    const terminal = [
+      {
+        key: 'user-agent',
+        type: 'header',
+        value: '([Cc]url|[Ww]get|HTTPie|xh)/.*',
+      },
+    ];
+    return {
+      beforeFiles: [
+        { destination: '/api/cli', has: terminal, source: '/' },
+        {
+          destination: '/api/cli/r/:token',
+          has: terminal,
+          source: '/r/:token',
+        },
+      ],
+    };
+  },
   transpilePackages: ['troika-three-text'],
   turbopack: {},
 };

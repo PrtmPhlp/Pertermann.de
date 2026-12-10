@@ -50,3 +50,6 @@ docker-compose*.yml
 .env*
 !.env.example
 .env*.local
+
+# local resume data
+.data/
