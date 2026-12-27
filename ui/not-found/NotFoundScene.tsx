@@ -1,6 +1,7 @@
 'use client';
 
 import { OPEN_COMMAND_PALETTE_EVENT } from '../CommandPalette';
+import SceneBoundary from '../SceneBoundary';
 import Particles404 from './Particles404';
 import { Canvas } from '@react-three/fiber';
 import { useReducedMotion } from 'framer-motion';
@@ -31,13 +32,24 @@ export default function NotFoundScene() {
       {/* touch-none: dragging over the particles must not scroll the page. */}
       <div className="relative h-[46vh] min-h-64 w-screen max-w-[100vw] shrink-0 touch-none select-none">
         {mounted && (
-          <Canvas camera={{ fov: 50, position: [0, 0, 6] }} dpr={[1, 2]}>
-            <Particles404
-              background={dark ? '#000000' : '#ffffff'}
-              color={dark ? '#ffffff' : '#111111'}
-              still={still}
-            />
-          </Canvas>
+          <SceneBoundary
+            fallback={
+              <div
+                aria-hidden
+                className="text-primary flex h-full items-center justify-center text-9xl font-bold"
+              >
+                404
+              </div>
+            }
+          >
+            <Canvas camera={{ fov: 50, position: [0, 0, 6] }} dpr={[1, 2]}>
+              <Particles404
+                background={dark ? '#000000' : '#ffffff'}
+                color={dark ? '#ffffff' : '#111111'}
+                still={still}
+              />
+            </Canvas>
+          </SceneBoundary>
         )}
       </div>
 

@@ -1,5 +1,6 @@
 'use client';
 
+import SceneBoundary from './SceneBoundary';
 import { OrbitControls } from '@react-three/drei';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
@@ -9,7 +10,9 @@ export default function Footer() {
   return (
     <footer className="text-quaternary mx-auto max-w-2xl py-12 pt-4 pb-24 text-sm dark:text-gray-600">
       <div className="footer-graphic">
-        <FooterGraphic />
+        <SceneBoundary>
+          <FooterGraphic />
+        </SceneBoundary>
       </div>
       <p className="flex flex-col gap-4">
         © 2022 - {new Date().getFullYear()} pertermann
